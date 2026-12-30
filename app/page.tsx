@@ -1,69 +1,7 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import { HomeNavActions } from "./home-nav-actions";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main className="landing-page"><header className="landing-nav"><Link className="wordmark" href="/">who&apos;s reading<span>?</span></Link><Suspense fallback={<div className="landing-actions"><Link className="login-link" href="/sign-in">Sign in</Link><Link className="nav-cta" href="/sign-up">Get started <span>→</span></Link></div>}><HomeNavActions/></Suspense></header><section className="hero"><div className="hero-copy"><div className="eyebrow"><span className="sun-dot"/> A LITTLE MORE TOGETHER</div><h1>Good books are<br/>better <em>shared.</em></h1><p>Find your people, read at your own pace, and meet in the pages along the way.</p><Link className="primary-cta" href="/sign-up">Start a reading session <span>→</span></Link><div className="hero-note"><span className="note-avatars"><i>M</i><i>A</i><i>J</i></span><span>Read alongside someone, anywhere.</span></div></div><div className="hero-art" aria-label="Illustration of an open book"><div className="art-sun"/><div className="art-sprig sprig-one">✳</div><div className="art-sprig sprig-two">✦</div><div className="art-book"><div className="page page-left"><span>CHAPTER IV</span><i/><i/><i/><i/><b>…</b></div><div className="page page-right"><span>THE GOOD PART</span><i/><i/><i/><i/><i/></div></div><div className="art-caption">a story, in good company</div></div></section><footer className="landing-footer"><span>Make a little room for a good story.</span><span>READ TOGETHER, AT YOUR OWN PACE</span></footer></main>;
 }

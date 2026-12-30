@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Who's reading?",
+    "slug": "whos-reading",
+    "scheme": "whosreading",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Who's reading? to choose a profile picture."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.whosreading.app"
+    },
+    "android": {
+      "package": "com.whosreading.app"
+    }
+  }
+}
